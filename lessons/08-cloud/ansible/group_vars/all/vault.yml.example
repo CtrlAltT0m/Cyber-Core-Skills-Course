@@ -1,0 +1,8 @@
+---
+# Copy to vault.yml, fill in, then ENCRYPT it:
+#   ansible-vault encrypt group_vars/all/vault.yml
+# vault.yml is git-ignored.
+
+vault_admin_password: "<same value as TF_VAR_admin_password>"
+vault_safe_mode_password: "<Directory Services Restore Mode password>"
+vault_test_user_password: "<password for the test domain user>"

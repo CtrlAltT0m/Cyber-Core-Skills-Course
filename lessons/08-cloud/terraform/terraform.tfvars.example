@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars and edit. terraform.tfvars is git-ignored.
+# Find your public IP: curl -s https://checkip.amazonaws.com
+admin_cidr   = "203.0.113.10/32"
+region       = "eu-west-2"
+client_count = 2
+
+# Do NOT put the password here. Use:
+#   export TF_VAR_admin_password='<Strong-Lab-Password-1!>'

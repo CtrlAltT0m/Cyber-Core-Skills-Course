@@ -1,0 +1,13 @@
+---
+# Domain settings
+domain_name: lab.local
+domain_netbios: LAB
+test_user: student1
+
+# How Ansible talks to Windows (WinRM over HTTPS, set up by the Terraform bootstrap)
+ansible_user: Administrator
+ansible_password: "{{ vault_admin_password }}"
+ansible_connection: winrm
+ansible_port: 5986
+ansible_winrm_transport: ntlm
+ansible_winrm_server_cert_validation: ignore   # lab only: self-signed certificate

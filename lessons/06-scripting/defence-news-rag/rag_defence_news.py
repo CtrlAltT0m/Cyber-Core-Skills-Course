@@ -1,4 +1,6 @@
-nano ~/llm-rag/rag_ingest.py
+#!/usr/bin/env python3
+# rag_defence_news.py - RAG assistant over open-source defence news (Cyber Core Skills Course, Lesson 6)
+# Written by Tom Coogans - github.com/CtrlAltT0m
 
 
 import argparse

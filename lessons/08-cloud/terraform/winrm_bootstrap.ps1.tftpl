@@ -1,0 +1,12 @@
+<powershell>
+# Lab bootstrap - runs once at first boot.
+# 1. Set the local Administrator password (from the sensitive Terraform variable)
+$password = ConvertTo-SecureString '${admin_password}' -AsPlainText -Force
+Set-LocalUser -Name 'Administrator' -Password $password
+
+# 2. Enable WinRM over HTTPS (port 5986) with a self-signed certificate for Ansible
+$cert = New-SelfSignedCertificate -DnsName $env:COMPUTERNAME -CertStoreLocation 'Cert:\LocalMachine\My'
+Enable-PSRemoting -SkipNetworkProfileCheck -Force
+New-Item -Path 'WSMan:\localhost\Listener' -Transport HTTPS -Address * -CertificateThumbPrint $cert.Thumbprint -Force
+New-NetFirewallRule -DisplayName 'WinRM HTTPS (Ansible)' -Direction Inbound -Protocol TCP -LocalPort 5986 -Action Allow
+</powershell>

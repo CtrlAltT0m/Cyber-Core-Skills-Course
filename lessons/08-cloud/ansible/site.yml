@@ -1,0 +1,62 @@
+---
+# =====================================================================
+#  Cyber Core Skills Course - Lesson 8
+#  Build a Windows domain on the hosts Terraform created.
+#  Run:  ansible-playbook -i ../terraform/inventory.ini site.yml --ask-vault-pass
+# =====================================================================
+
+- name: Wait for every Windows host to be reachable over WinRM
+  hosts: windows
+  gather_facts: false
+  tasks:
+    - name: Wait for WinRM (first boot can take a few minutes)
+      ansible.builtin.wait_for_connection:
+        timeout: 900
+
+- name: Build the Domain Controller
+  hosts: dc
+  gather_facts: false
+  tasks:
+    - name: Install AD DS and the management tools
+      ansible.windows.win_feature:
+        name:
+          - AD-Domain-Services
+          - RSAT-AD-Tools
+        include_management_tools: true
+        state: present
+
+    - name: Create the forest and promote this server to a Domain Controller
+      microsoft.ad.domain:
+        dns_domain_name: "{{ domain_name }}"
+        domain_netbios_name: "{{ domain_netbios }}"
+        safe_mode_password: "{{ vault_safe_mode_password }}"
+        reboot: true
+
+    - name: Create a test domain user to prove the domain works
+      microsoft.ad.user:
+        name: "{{ test_user }}"
+        password: "{{ vault_test_user_password }}"
+        update_password: on_create
+        state: present
+        enabled: true
+
+- name: Join the clients to the domain
+  hosts: clients
+  gather_facts: false
+  vars:
+    dc_ip: "{{ hostvars[groups['dc'][0]]['private_ip'] }}"
+  tasks:
+    - name: Point DNS at the Domain Controller
+      ansible.windows.win_dns_client:
+        adapter_names: "*"
+        dns_servers:
+          - "{{ dc_ip }}"
+
+    - name: Join the domain
+      microsoft.ad.membership:
+        dns_domain_name: "{{ domain_name }}"
+        hostname: "{{ inventory_hostname | upper }}"
+        domain_admin_user: "Administrator@{{ domain_name }}"
+        domain_admin_password: "{{ vault_admin_password }}"
+        state: domain
+        reboot: true
