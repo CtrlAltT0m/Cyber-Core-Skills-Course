@@ -12,6 +12,8 @@ Networking · Virtualisation · Windows AD · Linux · Scripting · AI · Red Te
 [![Free](https://img.shields.io/badge/Price-FREE-2EA44F?style=for-the-badge)](#-course-contents)
 [![Links](https://img.shields.io/badge/All%20links-Linktree-43E55E?style=for-the-badge&logo=linktree&logoColor=white)](https://linktr.ee/ctrlaltt0m)
 
+[![CI](https://github.com/CtrlAltT0m/Cyber-Core-Skills-Course/actions/workflows/ci.yml/badge.svg)](https://github.com/CtrlAltT0m/Cyber-Core-Skills-Course/actions/workflows/ci.yml)
+
 </div>
 
 ---
@@ -36,7 +38,7 @@ Every lesson pairs a **YouTube video** with **notes, cheat sheets and working co
 
 | | Build | Lesson |
 |---|---|---|
-| 🤖 | **[Air-Gapped AI for Everyone](lessons/06-scripting/air-gapped-ai/)**: a private, offline AI assistant with RAG, cited sources and a web UI (BSides Bournemouth 2026) | 6 |
+| 🤖 | **[Air-Gapped AI for Everyone](lessons/06-scripting/air-gapped-ai/)**: a private, offline AI assistant with RAG, cited sources and a web UI (BSides Bournemouth 2026). Also a [standalone repo](https://github.com/CtrlAltT0m/air-gapped-ai). | 6 |
 | ☁️ | **[Windows domain in AWS with Terraform + Ansible](lessons/08-cloud/#-lab-windows-domain-in-aws-with-terraform--ansible)**: one `apply`, one playbook, a working AD lab | 8 |
 | 🛰️ | **[Defence News RAG](lessons/06-scripting/defence-news-rag/)**: a local AI analyst over open-source news feeds | 6 |
 | 🔌 | **[Python port scanner](lessons/06-scripting/port_scanner.py)**: your first security tool | 6 |

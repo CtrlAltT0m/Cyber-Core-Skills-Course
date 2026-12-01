@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python scripts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Syntax check every script
+        run: python -m py_compile $(find lessons -name '*.py')
+      - name: Lint (errors only)
+        run: |
+          pip install ruff
+          ruff check --select E9,F63,F7,F82 lessons
+
+  terraform:
+    name: Terraform (Lesson 8)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lessons/08-cloud/terraform
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform init -backend=false
+      - run: terraform validate
+
+  ansible:
+    name: Ansible (Lesson 8)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Ansible and collections
+        run: |
+          pip install ansible-core
+          ansible-galaxy collection install -r lessons/08-cloud/ansible/requirements.yml
+      - name: Playbook syntax check
+        working-directory: lessons/08-cloud/ansible
+        run: |
+          printf '[dc]\ndc01\n[clients]\nclient0\n[windows:children]\ndc\nclients\n' > ci-inventory.ini
+          ansible-playbook -i ci-inventory.ini site.yml --syntax-check
