@@ -523,4 +523,4 @@ show dhcp server leases
 ```
 
 ---
-⬅️ [Back to course home](../../README.md)
+⬅️ [Back to course home](../../README.md) · 🧠 [Take the quiz](QUIZ.md)

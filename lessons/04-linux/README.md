@@ -138,4 +138,4 @@ More: https://vim.rtorr.com/
 | `reboot`, `shutdown -h now` | Restart / power off |
 
 ---
-⬅️ [Back to course home](../../README.md)
+⬅️ [Back to course home](../../README.md) · 🧠 [Take the quiz](QUIZ.md)

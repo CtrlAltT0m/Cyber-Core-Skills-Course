@@ -34,6 +34,26 @@ Every lesson pairs a **YouTube video** with **notes, cheat sheets and working co
 
 ---
 
+## 🗺️ Learning roadmap
+```mermaid
+flowchart LR
+    L0([0 · Start here]) --> L1[1 · Networking]
+    L1 --> L2[2 · Virtualisation<br/>build your lab]
+    L2 --> L3[3 · Windows AD]
+    L2 --> L4[4 · Linux]
+    L3 --> L5[5 · Blue Team<br/>& SIEM]
+    L4 --> L5
+    L4 --> L6[6 · Python, Bash<br/>& offline AI]
+    L5 <-->|purple team| L7[7 · Red Team]
+    L6 --> L8[8 · Cloud & IaC]
+    L8 --> L9[9 · Automation]
+    L9 --> L10[10 · GRC]
+    L10 --> L11([11 · Soft skills<br/>& career])
+```
+**Build it → Break it → Detect it → Automate it → Govern it.** Each lesson reuses the lab from the one before.
+
+---
+
 ## 🚀 Featured builds
 
 | | Build | Lesson |
@@ -42,6 +62,7 @@ Every lesson pairs a **YouTube video** with **notes, cheat sheets and working co
 | ☁️ | **[Windows domain in AWS with Terraform + Ansible](lessons/08-cloud/#-lab-windows-domain-in-aws-with-terraform--ansible)**: one `apply`, one playbook, a working AD lab | 8 |
 | 🛰️ | **[Defence News RAG](lessons/06-scripting/defence-news-rag/)**: a local AI analyst over open-source news feeds | 6 |
 | 🔌 | **[Python port scanner](lessons/06-scripting/port_scanner.py)**: your first security tool | 6 |
+| 📘 | **[Build a free SIEM with Wazuh](lessons/05-blue-team/#-lab-build-a-free-siem-with-wazuh)**, then detect your own Lesson 7 attacks (purple teaming) | 5 |
 | 🔀 | **[Cisco + VyOS cheat sheet](lessons/01-networking/)**: switching, routing, FHRP, NAT, ACLs and hardening | 1 |
 
 ---
@@ -51,11 +72,11 @@ Every lesson pairs a **YouTube video** with **notes, cheat sheets and working co
 | # | Lesson | Videos | Notes & code | Status |
 |---|---|---|---|---|
 | 0 | ✨ Introduction | [Course intro](https://youtu.be/m7YyZsV1-FY) · [Meet the trainer](https://youtu.be/vApoZVUKIjc) | n/a | ✅ |
-| 1 | 🔀 Networking | [Playlist](https://www.youtube.com/playlist?list=PL8Gn6RI0ZV6XhCHF9dJyn-fYsumbUeu6h) | [lessons/01-networking](lessons/01-networking/) | ✅ |
+| 1 | 🔀 Networking | [Playlist](https://www.youtube.com/playlist?list=PL8Gn6RI0ZV6XhCHF9dJyn-fYsumbUeu6h) | [lessons/01-networking](lessons/01-networking/) · [🧠 Quiz](lessons/01-networking/QUIZ.md) | ✅ |
 | 2 | 🌐 Virtualisation | [Playlist](https://www.youtube.com/playlist?list=PL8Gn6RI0ZV6WFIoLyBu_opczoOMa_aS38) | [lessons/02-virtualisation](lessons/02-virtualisation/) | ✅ |
 | 3 | 🖥️ Windows Server & Active Directory | [Playlist](https://www.youtube.com/playlist?list=PL8Gn6RI0ZV6UGwpQMSt_xxlpz2hI8drwS) | [lessons/03-windows-ad](lessons/03-windows-ad/) | ✅ |
-| 4 | 🐧 Linux | [Playlist](https://www.youtube.com/playlist?list=PL8Gn6RI0ZV6UCbWvkdB-0rpD2iu9XqLfG) | [lessons/04-linux](lessons/04-linux/) | 🟡 Part 3 coming |
-| 5 | 📘 Blue Teaming & SIEM | n/a | n/a | 🔜 |
+| 4 | 🐧 Linux | [Playlist](https://www.youtube.com/playlist?list=PL8Gn6RI0ZV6UCbWvkdB-0rpD2iu9XqLfG) | [lessons/04-linux](lessons/04-linux/) · [🧠 Quiz](lessons/04-linux/QUIZ.md) | 🟡 Part 3 coming |
+| 5 | 📘 Blue Teaming & SIEM | n/a | [lessons/05-blue-team](lessons/05-blue-team/) | 🟡 Notes and Wazuh lab live, videos coming |
 | 6 | 🐍 Scripting & AI (Python / Bash) | n/a | [lessons/06-scripting](lessons/06-scripting/) | 🟡 Code live, videos coming |
 | 7 | 📕 Red Teaming: you built it, you HACK it! | [Playlist](https://www.youtube.com/playlist?list=PL8Gn6RI0ZV6UKmCOD1ZnBBT59kndm6WZs) | [lessons/07-red-teaming](lessons/07-red-teaming/) | ✅ |
 | 8 | ☁️ Cloud | n/a | [lessons/08-cloud](lessons/08-cloud/) | 🟡 Notes and lab live, videos coming |
@@ -99,7 +120,7 @@ Every lesson pairs a **YouTube video** with **notes, cheat sheets and working co
 - 🔜 Part 3
 
 ### Lesson 5: Blue Teaming & SIEM Building 📘
-- 🔜 Coming soon
+- 🔜 Videos coming soon. The [notes and Wazuh SIEM lab are already here](lessons/05-blue-team/).
 
 ### Lesson 6: Scripting & AI 🐍
 - 🔜 Videos coming soon. The [code is already here](lessons/06-scripting/).
@@ -135,10 +156,11 @@ Every lesson pairs a **YouTube video** with **notes, cheat sheets and working co
 ## 🗂️ Repo structure
 ```text
 lessons/
-├── 01-networking/        Cisco IOS, Linux/Windows networking, VyOS
+├── 01-networking/        Cisco IOS, Linux/Windows networking, VyOS (+ quiz)
 ├── 02-virtualisation/    Hypervisors, ISOs, lab tips
 ├── 03-windows-ad/        DC, file, web and Exchange build checklists
-├── 04-linux/             Distros, commands, Vim
+├── 04-linux/             Distros, commands, Vim (+ quiz)
+├── 05-blue-team/         SOC basics, Wazuh SIEM lab, Windows event IDs, IR
 ├── 06-scripting/         Port scanner, Air-Gapped AI, Defence News RAG
 ├── 07-red-teaming/       Platforms, nmap, frameworks
 ├── 08-cloud/             AWS notes + Terraform/Ansible AD lab
